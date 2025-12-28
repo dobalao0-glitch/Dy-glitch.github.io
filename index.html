@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DY XITER - Pagamento</title>
+
+<style>
+body {
+  background: linear-gradient(135deg,#0f0f0f,#1a1a1a);
+  color: #fff;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 20px;
+}
+
+h1 {
+  color: #00ffcc;
+}
+
+.card {
+  background: #111;
+  border-radius: 12px;
+  padding: 15px;
+  margin: 15px 0;
+  box-shadow: 0 0 10px #00ffcc44;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  background: #00ffcc;
+  color: #000;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  border-radius: 6px;
+  border: none;
+  text-align: center;
+  font-size: 16px;
+}
+
+.pix {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🔥 DY XITER 🔥</h1>
+<p>Escolha seu plano</p>
+
+<div class="card">
+  <button onclick="selecionarPlano(44.99)">Android 10 Dias – R$ 44,99</button>
+  <button onclick="selecionarPlano(64.99)">Android 20 Dias – R$ 64,99</button>
+  <button onclick="selecionarPlano(79.99)">Android 30 Dias – R$ 79,99</button>
+  <button onclick="selecionarPlano(250)">Android Permanente – R$ 250,00</button>
+</div>
+
+<div class="card pix" id="pixArea">
+  <h2>💸 Pagamento via PIX</h2>
+
+  <p>🔑 Chave PIX</p>
+  <input id="pixKey" value="15302178737" readonly>
+  <button onclick="copiar('pixKey')">📋 Copiar PIX</button>
+
+  <p>💰 Valor</p>
+  <input id="valorPix" readonly>
+  <button onclick="copiar('valorPix')">📋 Copiar Valor</button>
+
+  <p id="msg" style="color:#00ffcc; display:none;">✅ Copiado com sucesso</p>
+
+  <p style="margin-top:10px;">
+    Após pagar, envie o comprovante.
+  </p>
+</div>
+
+<script>
+function selecionarPlano(valor) {
+  document.getElementById("valorPix").value = "R$ " + valor.toFixed(2).replace('.', ',');
+  document.getElementById("pixArea").style.display = "block";
+  window.scrollTo(0, document.body.scrollHeight);
+}
+
+function copiar(id) {
+  const campo = document.getElementById(id);
+  campo.select();
+  campo.setSelectionRange(0, 99999);
+  document.execCommand("copy");
+
+  const msg = document.getElementById("msg");
+  msg.style.display = "block";
+  setTimeout(() => msg.style.display = "none", 2000);
+}
+</script>
+
+</body>
+</html>
